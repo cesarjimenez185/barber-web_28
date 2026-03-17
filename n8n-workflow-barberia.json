@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ed's Barbershop - Estilo y Tradición</title>
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #c9a227;
+            --light: #f5f5f5;
+            --dark: #0d0d0d;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--primary);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1920') center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--primary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        header p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+        }
+
+        .btn {
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.3s, background 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: #d4af37;
+        }
+
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .servicios {
+            background: var(--primary);
+            color: white;
+        }
+
+        .servicios h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .servicio {
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--secondary);
+        }
+
+        .servicio h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .servicio .precio {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        .galeria {
+            background: var(--light);
+        }
+
+        .galeria h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .galeria-grid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .galeria-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        .contacto {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .contacto h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .contacto-info {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contacto-info p {
+            margin: 1rem 0;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">ED'S BARBERSHOP</div>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio">
+        <h1>Ed's Barbershop</h1>
+        <p>Donde el estilo encuentra la tradición</p>
+        <a href="#contacto" class="btn">Reservar Cita</a>
+    </header>
+
+    <section class="servicios" id="servicios">
+        <h2>Nuestros Servicios</h2>
+        <div class="servicios-grid">
+            <div class="servicio">
+                <h3>Corte de Cabello</h3>
+                <p>Corte clásico y moderno con técnicas profesionales</p>
+                <div class="precio">$250</div>
+            </div>
+            <div class="servicio">
+                <h3>Barba</h3>
+                <p>Arreglo de barba con toalla caliente</p>
+                <div class="precio">$180</div>
+            </div>
+            <div class="servicio">
+                <h3>Corte + Barba</h3>
+                <p>Paquete completo para un look perfecto</p>
+                <div class="precio">$380</div>
+            </div>
+            <div class="servicio">
+                <h3>Tratamiento Facial</h3>
+                <p>Limpieza facial profunda con productos premium</p>
+                <div class="precio">$350</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="galeria" id="galeria">
+        <h2>Galería</h2>
+        <div class="galeria-grid">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600" alt="Corte de cabello">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600" alt="Barba">
+            <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600" alt="Barbershop">
+        </div>
+    </section>
+
+    <section class="contacto" id="contacto">
+        <h2>Contacto</h2>
+        <div class="contacto-info">
+            <p>📍 Av. Principal 123, Centro</p>
+            <p>📞 (55) 1234-5678</p>
+            <p>✉️ contacto@edsbarbershop.com</p>
+            <p>🕐 Lun-Sáb: 9:00 - 20:00</p>
+            <br>
+            <a href="#" class="btn">Reservar Ahora</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ed's Barbershop. Todos los derechos reservados.</p>
+    </footer>
+
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+        createChat({
+            webhookUrl: 'https://edesme30.app.n8n.cloud/webhook/48a2d9cd-95d6-40d0-aa9c-29f28a8fa6af/chat'
+        });
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://edesme30.app.n8n.cloud/webhook/48a2d9cd-95d6-40d0-aa9c-29f28a8fa6af/chatL'
+	});
+</script>
+</body>
+</html>
